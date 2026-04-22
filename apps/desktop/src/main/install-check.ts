@@ -20,6 +20,7 @@ const log = getLogger('install-check');
 
 function isRunningFromDmgMount(): boolean {
   if (process.platform !== 'darwin') return false;
+  if (!app.isPackaged) return false;
   // Apps launched from a mounted DMG always have an exec path somewhere
   // under /Volumes/. Apps dragged to /Applications live under
   // /Applications/... and never match. Dev builds from pnpm run from
